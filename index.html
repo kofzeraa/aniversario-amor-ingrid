@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surpresa para Ingrid</title>
+  <style>
+    :root{
+      --bg:#070813;
+      --bg2:#0d1020;
+      --card:rgba(15,18,38,.72);
+      --line:rgba(112,255,248,.28);
+      --text:#eef7ff;
+      --muted:#b8c5d8;
+      --pink:#ff4fd8;
+      --cyan:#54f3ff;
+      --violet:#8a5cff;
+      --green:#75ffb5;
+      --shadow:0 0 18px rgba(84,243,255,.25), 0 0 42px rgba(255,79,216,.12);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top,#121735 0%,#090b16 45%,#05060d 100%);color:var(--text);scroll-behavior:smooth;overflow-x:hidden}
+    body::before,body::after{
+      content:"";position:fixed;inset:auto;pointer-events:none;z-index:0;border-radius:999px;filter:blur(70px);opacity:.35;
+    }
+    body::before{width:260px;height:260px;left:-40px;top:60px;background:var(--cyan)}
+    body::after{width:340px;height:340px;right:-80px;top:180px;background:var(--pink)}
+
+    .stars{position:fixed;inset:0;z-index:0;opacity:.5;background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.9) 0 1px, transparent 2px),
+      radial-gradient(circle at 70% 20%, rgba(84,243,255,.9) 0 1px, transparent 2px),
+      radial-gradient(circle at 45% 75%, rgba(255,79,216,.8) 0 1px, transparent 2px),
+      radial-gradient(circle at 82% 66%, rgba(255,255,255,.8) 0 1px, transparent 2px),
+      radial-gradient(circle at 10% 80%, rgba(138,92,255,.9) 0 1px, transparent 2px);
+      background-size: 260px 260px, 340px 340px, 420px 420px, 380px 380px, 310px 310px;
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-40px)}}
+
+    .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:24px}
+    .hero{
+      min-height:100vh;display:grid;place-items:center;position:relative;
+    }
+    .hero-card{
+      width:min(920px,100%);padding:34px;border:1px solid var(--line);background:linear-gradient(180deg, rgba(17,20,42,.82), rgba(9,11,24,.82));
+      border-radius:28px;box-shadow:var(--shadow);backdrop-filter: blur(10px);text-align:center;
+    }
+    .chip{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid rgba(84,243,255,.35);color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:12px;box-shadow:0 0 14px rgba(84,243,255,.15)}
+    h1{font-size:clamp(40px,7vw,84px);line-height:1.02;margin:18px 0 14px;text-shadow:0 0 12px rgba(84,243,255,.28),0 0 24px rgba(255,79,216,.14)}
+    .gradient{background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:clamp(16px,2vw,22px);color:var(--muted);max-width:760px;margin:0 auto 24px;line-height:1.7}
+    .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      cursor:pointer;border:none;text-decoration:none;color:var(--text);background:linear-gradient(90deg, rgba(84,243,255,.16), rgba(255,79,216,.18));
+      border:1px solid rgba(255,255,255,.15);padding:14px 22px;border-radius:16px;font-weight:700;letter-spacing:.4px;box-shadow:var(--shadow);transition:.25s transform,.25s box-shadow,.25s background;
+    }
+    .btn:hover{transform:translateY(-2px) scale(1.01)}
+    .btn.primary{background:linear-gradient(90deg,var(--cyan),var(--pink));color:#071018}
+
+    .section{padding:52px 0}
+    .card{
+      background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:26px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(10px)
+    }
+    .title{font-size:clamp(28px,4vw,46px);margin:0 0 16px}
+    .subtitle{font-size:15px;color:var(--cyan);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+    .text{font-size:18px;line-height:1.9;color:#edf4ff}
+    .text p{margin:0 0 18px}
+
+    .timeline{display:grid;gap:18px;margin-top:24px}
+    .step{
+      display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:start;padding:18px;border-radius:20px;border:1px solid rgba(84,243,255,.18);background:linear-gradient(180deg, rgba(84,243,255,.05), rgba(255,79,216,.04));
+    }
+    .date{
+      text-align:center;padding:12px 8px;border-radius:18px;background:#0c1427;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 0 18px rgba(84,243,255,.08)
+    }
+    .date strong{display:block;font-size:24px;color:var(--cyan)}
+    .date span{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+    .step h3{margin:0 0 8px;font-size:22px}
+    .step p{margin:0;color:var(--muted);line-height:1.7;font-size:17px}
+
+    .surprise-box{display:grid;gap:18px;text-align:center}
+    .typewriter{min-height:180px;font-size:clamp(20px,3vw,32px);line-height:1.6;font-weight:700;white-space:pre-wrap;padding:22px;border-radius:22px;background:linear-gradient(180deg, rgba(10,14,28,.9), rgba(16,18,38,.9));border:1px solid rgba(255,255,255,.08);box-shadow: inset 0 0 30px rgba(84,243,255,.05)}
+    .cursor{display:inline-block;width:12px;animation:blink 1s step-end infinite;color:var(--pink)}
+    @keyframes blink{50%{opacity:0}}
+
+    .game-grid{display:grid;grid-template-columns:1fr;gap:22px}
+    .game-note{color:var(--muted);font-size:16px;line-height:1.7}
+    .board, .tray{
+      display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:18px;border-radius:20px;
+      background:linear-gradient(180deg, rgba(10,14,30,.85), rgba(13,16,33,.85));border:1px solid rgba(255,255,255,.09)
+    }
+    .slot, .tile{
+      width:44px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:22px;user-select:none;
+      border:1px solid rgba(255,255,255,.12)
+    }
+    .slot{background:rgba(255,255,255,.03);color:#7d8aa0;text-transform:uppercase}
+    .slot.filled{color:#04131d;background:linear-gradient(180deg,var(--cyan),#d7fbff);box-shadow:0 0 14px rgba(84,243,255,.25)}
+    .slot.space{width:16px;border:none;background:transparent}
+    .tile{
+      cursor:grab;background:linear-gradient(180deg, rgba(255,79,216,.25), rgba(84,243,255,.22));
+      box-shadow:0 0 14px rgba(255,79,216,.18);color:#fff
+    }
+    .tile:active{cursor:grabbing}
+    .hidden{display:none !important}
+    .win{
+      text-align:center;padding:24px;border-radius:24px;border:1px solid rgba(117,255,181,.25);background:linear-gradient(180deg, rgba(117,255,181,.10), rgba(84,243,255,.08));box-shadow:0 0 24px rgba(117,255,181,.15)
+    }
+    .win h3{font-size:clamp(26px,4vw,44px);margin:0 0 12px;color:var(--green);text-shadow:0 0 16px rgba(117,255,181,.35)}
+    .win p{font-size:18px;color:#eafff3;line-height:1.8;margin:0}
+
+    .footer{padding:40px 0 70px;text-align:center;color:var(--muted)}
+    .pulse-heart{display:inline-block;animation:pulse 1.6s infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+    @media (max-width:700px){
+      .hero-card,.card{padding:20px}
+      .step{grid-template-columns:1fr}
+      .date{max-width:110px}
+      .slot,.tile{width:38px;height:46px;font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="chip">Uma surpresa neon feita com amor</div>
+        <h1>Para a minha <span class="gradient">Ingrid da Silva Dias</span></h1>
+        <p>
+          Hoje o brilho é todo seu. Esta página foi criada para transformar palavras em uma lembrança especial,
+          contando um pouco da nossa história e terminando com uma surpresa que só faz sentido porque é você.
+        </p>
+        <div class="actions">
+          <a href="#historia" class="btn primary">Começar a surpresa</a>
+          <a href="#jogo" class="btn">Ir para o jogo final</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="historia">
+      <div class="card">
+        <div class="subtitle">Nosso texto</div>
+        <h2 class="title">Feliz aniversário, meu amor</h2>
+        <div class="text">
+          <p><strong>Feliz aniversário, meu amor, Ingrid da Silva Dias ❤️</strong></p>
+          <p>Hoje você completa 37 anos… e eu não poderia deixar esse dia passar sem lembrar de tudo que você representa pra mim — e principalmente do dia que mudou a minha vida: <strong>15/04/2023</strong>.</p>
+          <p>Foi nesse dia que tudo começou… o dia em que nossas histórias se cruzaram de verdade, e eu nem imaginava que ali estava começando algo tão forte, tão verdadeiro e tão especial.</p>
+          <p>Eu lembro de cada detalhe do começo… das conversas, da aproximação, da conexão que foi crescendo sem a gente nem perceber direito. E quando vi, já era você que ocupava meus pensamentos, já era você que eu queria por perto todos os dias.</p>
+          <p>Desde aquele 15 de abril, minha vida ganhou um novo sentido. Você trouxe paz, trouxe amor, trouxe leveza… e ao mesmo tempo uma intensidade que só a gente entende.</p>
+          <p>A gente construiu algo lindo, passo a passo. Passamos por momentos bons, desafios, aprendizados… mas sempre juntos. E isso é o que faz a nossa história ser tão forte: a gente não desiste, a gente se escolhe todos os dias.</p>
+          <p>Ingrid, você é uma mulher incrível. Forte, determinada, linda, com um coração gigantesco. Você é aquela pessoa que transforma tudo ao redor — e transformou a minha vida completamente.</p>
+          <p>Hoje, no seu aniversário, eu celebro muito mais do que a sua vida… eu celebro o nosso encontro. Celebro o nosso começo lá em <strong>15/04/2023</strong>. Celebro cada momento que vivemos até aqui.</p>
+          <p>E eu tenho certeza de uma coisa: <strong>isso é só o começo da nossa história.</strong></p>
+          <p>Ainda temos muito pra viver, conquistar, sonhar e realizar juntos. E eu quero estar ao seu lado em tudo — nos dias bons, nos difíceis, nas vitórias, nos sonhos… em tudo.</p>
+          <p>Se tem uma decisão que eu nunca vou me arrepender, foi ter começado essa história com você naquele dia. Foi ali que eu encontrei você… e, sem perceber, encontrei também o melhor de mim.</p>
+          <p><strong>Feliz 37 anos, meu amor ❤️</strong><br>
+          Que esse novo ciclo venha cheio de felicidade, saúde, conquistas e momentos inesquecíveis — e que eu esteja ao seu lado em cada um deles.</p>
+          <p><strong>Eu te amo de verdade. Hoje, amanhã e todos os dias.</strong></p>
+          <p>Com todo meu amor,<br><strong>Paulo Roberto Soares Junior 💍</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="subtitle">Nossa linha do tempo</div>
+        <h2 class="title">Do começo até hoje</h2>
+        <div class="timeline">
+          <div class="step">
+            <div class="date"><strong>15</strong><span>Abr 2023</span></div>
+            <div>
+              <h3>O começo de tudo</h3>
+              <p>Foi quando a nossa história realmente começou. Um dia que parecia comum, mas que virou um marco pra sempre no meu coração.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="date"><strong>+1</strong><span>Sentimento</span></div>
+            <div>
+              <h3>As conversas, a conexão e a presença</h3>
+              <p>Cada palavra, cada momento e cada detalhe fizeram eu perceber que não era algo passageiro. Era especial. Era você.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="date"><strong>Hoje</strong><span>37 anos</span></div>
+            <div>
+              <h3>Seu aniversário, nossa celebração</h3>
+              <p>Hoje eu celebro sua vida, seu brilho, a mulher maravilhosa que você é e a sorte imensa de poder viver essa história ao seu lado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card surprise-box">
+        <div class="subtitle">Mensagem especial</div>
+        <h2 class="title">Clique para revelar</h2>
+        <div class="typewriter" id="typewriter"></div>
+        <div>
+          <button class="btn primary" id="revealBtn">Revelar surpresa em texto</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="jogo">
+      <div class="card">
+        <div class="subtitle">Jogo final</div>
+        <h2 class="title">Encaixe as letras e descubra a frase</h2>
+        <p class="game-note">Arraste cada letra para o lugar certo. Quando a frase completa aparecer, a surpresa final vai acender na tela.</p>
+        <div class="game-grid">
+          <div class="board" id="board"></div>
+          <div class="tray" id="tray"></div>
+          <div style="text-align:center;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" id="shuffleBtn">Embaralhar</button>
+            <button class="btn" id="resetBtn">Reiniciar</button>
+          </div>
+          <div class="win hidden" id="winBox">
+            <h3>EU TE AMO, FELIZ ANIVERSARIO, INGRIDÃO. <span class="pulse-heart">💖</span></h3>
+            <p>
+              Ingrid, essa página inteira foi só uma forma diferente de te lembrar o quanto você é importante pra mim.
+              Feliz aniversário, meu amor. Que a sua vida seja sempre iluminada, linda e cheia de tudo aquilo que te faz sorrir.
+              <br><br>
+              <strong>Assinado: Paulo Roberto Soares Junior</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Feito com amor em estilo neon para surpreender <strong>Ingrid</strong> no seu aniversário ✨
+    </div>
+  </div>
+
+  <script>
+    const message = `Ingrid...\n\nDesde 15/04/2023, minha vida ganhou mais cor, mais sentido e mais amor.\nHoje eu não celebro só o seu aniversário. Eu celebro o privilégio de ter você comigo.\n\nVocê é o meu presente mais bonito.\nFeliz 37 anos, meu amor. ❤️`;
+    const typewriter = document.getElementById('typewriter');
+    const revealBtn = document.getElementById('revealBtn');
+    let started = false;
+
+    revealBtn.addEventListener('click', () => {
+      if (started) return;
+      started = true;
+      let i = 0;
+      typewriter.innerHTML = '';
+      const tick = () => {
+        if (i < message.length) {
+          const ch = message[i] === '\n' ? '<br>' : message[i];
+          typewriter.innerHTML += ch;
+          typewriter.innerHTML = typewriter.innerHTML.replace(/<span class="cursor">\|<\/span>/g, '');
+          typewriter.innerHTML += '<span class="cursor">|</span>';
+          i++;
+          setTimeout(tick, 35);
+        } else {
+          typewriter.innerHTML = typewriter.innerHTML.replace('<span class="cursor">|</span>', '');
+        }
+      };
+      tick();
+    });
+
+    const phrase = "EU TE AMO, FELIZ ANIVERSARIO, INGRIDÃO.";
+    const board = document.getElementById('board');
+    const tray = document.getElementById('tray');
+    const winBox = document.getElementById('winBox');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    const normalized = phrase.split('');
+
+    function shuffle(arr){
+      const a = [...arr];
+      for(let i = a.length -1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makeBoard(){
+      board.innerHTML = '';
+      normalized.forEach((char, idx) => {
+        if(char === ' '){
+          const s = document.createElement('div');
+          s.className = 'slot space';
+          board.appendChild(s);
+          return;
+        }
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.dataset.expected = char;
+        slot.dataset.index = idx;
+        slot.textContent = (char === ',' || char === '.') ? char : '';
+        if (char === ',' || char === '.') {
+          slot.classList.add('filled');
+        }
+        slot.addEventListener('dragover', e => e.preventDefault());
+        slot.addEventListener('drop', onDrop);
+        board.appendChild(slot);
+      });
+    }
+
+    function makeTray(){
+      tray.innerHTML = '';
+      const letters = normalized.filter(c => c !== ' ' && c !== ',' && c !== '.');
+      shuffle(letters).forEach((char, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        tile.draggable = true;
+        tile.id = 'tile-' + idx + '-' + Math.random().toString(36).slice(2,6);
+        tile.dataset.char = char;
+        tile.textContent = char;
+        tile.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', tile.id));
+        tray.appendChild(tile);
+      });
+    }
+
+    function onDrop(e){
+      e.preventDefault();
+      const slot = e.currentTarget;
+      if(slot.classList.contains('filled')) return;
+      const tileId = e.dataTransfer.getData('text/plain');
+      const tile = document.getElementById(tileId);
+      if(!tile) return;
+      const char = tile.dataset.char;
+      if(char === slot.dataset.expected){
+        slot.textContent = char;
+        slot.classList.add('filled');
+        tile.remove();
+        checkWin();
+      } else {
+        slot.animate([
+          {transform:'translateX(0)'},
+          {transform:'translateX(-6px)'},
+          {transform:'translateX(6px)'},
+          {transform:'translateX(0)'}
+        ], {duration:240});
+      }
+    }
+
+    function checkWin(){
+      const slots = [...board.querySelectorAll('.slot:not(.space)')];
+      const won = slots.every(s => s.classList.contains('filled'));
+      if(won){
+        winBox.classList.remove('hidden');
+        winBox.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }
+
+    function resetGame(){
+      winBox.classList.add('hidden');
+      makeBoard();
+      makeTray();
+    }
+
+    shuffleBtn.addEventListener('click', makeTray);
+    resetBtn.addEventListener('click', resetGame);
+
+    resetGame();
+  </script>
+</body>
+</html>
